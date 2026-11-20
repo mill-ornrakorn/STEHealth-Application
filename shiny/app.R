@@ -430,10 +430,13 @@ body <- dashboardBody(
                                    HTML("<strong><font color= \"#735DFB\">Upload the shapefile:</font></strong> select the <strong>.shp, .dbf, .shx and .prj</strong> files together, <strong>or a single .zip</strong> that contains them (GeoJSON / GeoPackage also work)."),
                                    fileInput("filemap", "", accept=c('.shp','.dbf','.sbn','.sbx','.shx',".prj",".cpg",".zip",".geojson",".json",".gpkg"), multiple=TRUE),
                                    
-                                   helpText("Pick the shapefile column whose values match your CSV file. It can match EITHER the CSV's area id column (e.g. Location_ID) OR its area name column (e.g. Location_name) - you do not need both. The app checks this for you and picks the best column automatically; you can change it if needed."),
+                                   helpText(HTML(
+                                     "<strong>Choose 1 matching column</strong> (either ID or Name, e.g., <code>Location_ID</code> or <code>Location_name</code>) that matches your CSV file. ",
+                                     "The app auto-selects the best match for you — <strong>check the status box below to double-check</strong> that all areas are matched."
+                                   )),
                                    fluidRow(
                                      column(12, selectInput("columnidareainmap",   
-                                                            label = HTML('Shapefile column to match with CSV <div class="info-tooltip-container"><i class="fa fa-info" style="cursor:help;"></i><span class="tooltip-text">Choose the shapefile column that holds the same values as ONE of the CSV columns you select on the data page (area id OR area name). Matching ignores capital letters, extra spaces and leading zeros (e.g. "01" = "1"). The status box below shows how many areas were matched.</span></div>'),   
+                                                            label = HTML('Shapefile column to match with CSV <div class="info-tooltip-container"><i class="fa fa-info" style="cursor:help;"></i><span class="tooltip-text">Select ONE column from the shapefile (either an ID or a Name) that contains the same values as your CSV\'s "area id" OR "area name". Unique IDs are preferred if available. Matching ignores case, extra spaces, and leading zeros (e.g., "01" = "1"). Use the status box below to double-check the match.</span></div>'),   
                                                             choices = c(""), selected = "")
                                      )),
                                    
@@ -509,11 +512,11 @@ body <- dashboardBody(
                                    # area id (unique code, e.g. IZ) and area name (display label) on the same row
                                    fluidRow(
                                      column(6, selectInput("columnidareaindata", 
-                                                           label = HTML('area id <div class="info-tooltip-container"><i class="fa fa-info" style="cursor:help;"></i><span class="tooltip-text">A column that uniquely identifies each area (e.g. Location_ID or a code like "IZ"). Either this column OR the area name column below can be used to match the shapefile - the app checks both and uses whichever matches the "Shapefile column to match with CSV" selected on the Upload Shapefile step.</span></div>'), 
+                                                           label = HTML('area id <div class="info-tooltip-container"><i class="fa fa-info" style="cursor:help;"></i><span class="tooltip-text"><strong>For matching &amp; unique identification:</strong> A unique code for each area (e.g., Location_ID or "IZ"). Used to link your CSV with the shapefile (if your shapefile uses IDs) and to distinguish each area in the model.</span></div>'), 
                                                            choices = c(""), selected = "")
                                      ),
                                      column(6, selectInput("columnidareanamedata", 
-                                                           label = HTML('area name <div class="info-tooltip-container"><i class="fa fa-info" style="cursor:help;"></i><span class="tooltip-text">A descriptive name for each area, shown as the label on the maps (e.g. in tooltips/popups). This can repeat across different areas - it is NOT used to match data, only to display text.</span></div>'), 
+                                                           label = HTML('area name <div class="info-tooltip-container"><i class="fa fa-info" style="cursor:help;"></i><span class="tooltip-text"><strong>For map labels (&amp; fallback matching):</strong> The readable name shown in map popups and exported results. If your shapefile only has area names (no IDs), the app can also use this column to match the shapefile automatically.</span></div>'), 
                                                            choices = c(""), selected = "")
                                      )
                                    ),

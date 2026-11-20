@@ -24,8 +24,8 @@ The application consists of eight pages:
 &emsp;&emsp; The input data section includes sections to upload a shapefile and a csv file (health outcome) then the user has to select the columns from the dropdown menus for further analysis. 
 
  &emsp;&emsp; **> Shapefile**
-  
-  &emsp;&emsp; Users can upload their own shapefile for any region (not limited to Thailand), or use one of the built-in sample datasets (see **Sample Data** below). Shapefile upload allows users to upload all 4 files at the same time only: 1. shp 2. dbf 3. shx and 4. prj. Then, the user has to select the **area id** column in the dropdown, which must match the values in the **area id** column of the CSV file (not the area name).
+
+&emsp;&emsp; Users can upload their own shapefile for any region (not limited to Thailand), or use one of the built-in sample datasets (see **Sample Data** below). Upload the **.shp, .dbf, .shx, and .prj** files together (or a single **.zip** file containing them). Then, select **one matching column** (either an area ID or an area name) that shares the same values with either the **area id** or **area name** column in your CSV file. The app will automatically detect the best match and display a status box so you can double-check that all areas are matched correctly.
 
 &emsp;&emsp;**> CSV file**
 
