@@ -7,6 +7,21 @@
 
 <div class='box-white'>
 
+- #### version 2.5
+    ##### 28 November 2026
+    - On the Upload Data page:
+        - Shapefile upload now accepts a single **.zip** file, **GeoJSON** (.geojson/.json) and **GeoPackage** (.gpkg), in addition to the .shp/.dbf/.shx/.prj files.
+        - Shapefile reading is more tolerant of incomplete or unusual files: a missing .shx file is rebuilt automatically, Thai text that is not UTF-8 is read as CP874/TIS-620, WGS84 (EPSG:4326) is assumed when the .prj file is missing but the coordinates look like longitude/latitude, and clear messages are shown when required files (e.g. .shp or .dbf) are missing.
+        - Replaced the shapefile "area id" selector with **Shapefile column to match with CSV**: users now choose one shapefile column that matches either the CSV **area id** or the CSV **area name**. The application compares every shapefile column with both CSV columns and automatically selects the best match (preferring columns with unique values).
+        - Area matching now ignores capital letters, extra or invisible spaces, and leading zeros (e.g., "01" is treated as "1").
+        - Improved the **Area Match Status** box (shown under both the shapefile and CSV sections): it reports how many areas matched, which shapefile and CSV columns were paired, lists up to five areas not found in the shapefile, suggests the best-matching shapefile column when nothing matches, and warns when the selected shapefile column contains duplicated values. Added an expandable table, **See how every shapefile column matches**.
+        - Clicking **Next** now checks the match for every data source, including the built-in sample datasets (previously skipped for sample data). If no area matches, a pop-up explains the problem and suggests a column to try; if fewer than 90% of the areas match, a warning is shown.
+        - Updated the tooltips of **area id** and **area name** to explain their roles (unique identification, map labels, and fallback matching by name), and renamed the sample datasets in the dropdown to **(CARBayesdata)**, the R package the data come from.
+    - On the Spatiotemporal Epidemiological Analysis page:
+        - Fixed an issue where areas could be paired with the wrong neighborhood (adjacency) information when the CSV and the shapefile listed the areas in a different order. Areas are now matched to the shapefile by their values, using the same matching column as the Map Distribution page.
+        - Area names and codes in the Association with Risk Factors map tooltips and in the downloaded result files are now joined with the same standardized matching, so they no longer go missing when the codes differ only by spaces or capitalization.
+        - Updated the description of the Cluster Detection result to state the rule actually used: an area is classified as a **hotspot** when the posterior probability that its fitted number of cases exceeds 1 is above 0.95. Because this rule is applied to the fitted count rather than to the relative risk, hotspot status also depends on the size of the expected count. The text was updated in the Examples of Interpretation pop-up, the note under the hotspot map, and the Interpreting the Results section of the Manual page.
+
 - #### version 2.4
     ##### 6 November 2026
     - On the Upload Data page:
