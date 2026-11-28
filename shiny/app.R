@@ -1,6 +1,3 @@
-# ================================================================
-# @29-apr-26
-# ================================================================
 
 # ==================================== Check packages  ==================================== 
 
@@ -320,8 +317,8 @@ body <- dashboardBody(
                                           selectizeInput("sample_dataset_choice",
                                                          label = "Choose a sample dataset:",
                                                          choices = c(
-                                                           "Pollution & Health Data, 2007–2011 (CARBayesST)" = "pollution",
-                                                           "Pollution & Health Data, 2007 Only (CARBayesST)" = "pollution_2007",
+                                                           "Pollution & Health Data, 2007–2011 (CARBayesdata)" = "pollution",
+                                                           "Pollution & Health Data, 2007 Only (CARBayesdata)" = "pollution_2007",
                                                            "Thailand Suicide Attempt (77 provinces)" = "suicide_attempt"
                                                          ),
                                                          selected = "pollution", width = "100%",
@@ -523,7 +520,7 @@ body <- dashboardBody(
                                    
                                    fluidRow(
                                      column(6, selectInput("columnpopindata", 
-                                                           label = HTML('population <div class="info-tooltip-container"><i class="fa fa-info" style="cursor:help;"></i><span class="tooltip-text">The raw population count for each area. Used to calculate the expected number of cases in every tab (Cluster Detection, Association with Risk Factors). If your data already has a pre-computed expected-cases column (e.g. the &quot;expected&quot; column in CARBayesST&#39;s pollutionhealthdata), leave this as population and instead answer &quot;Yes&quot; in section 3.1 below and select that column there.</span></div>'), 
+                                                           label = HTML('population <div class="info-tooltip-container"><i class="fa fa-info" style="cursor:help;"></i><span class="tooltip-text">The population (or other exposure) count for each area. When no expected-value column is given (section 3.1 = No), the app rescales this column so that the total expected number of cases equals the total observed number of cases, and uses the result as the expected count in every tab (Cluster Detection, Association with Risk Factors). The Pollution &amp; Health sample uses its pre-computed &quot;expected&quot; column here in the same way. If you answer Yes in section 3.1, the expected-value column you select there is used as given, without rescaling.</span></div>'), 
                                                            choices = c(""), selected = "")
                                      ),
                                      column(6, selectInput("columncasesindata", 
@@ -1144,7 +1141,7 @@ body <- dashboardBody(
                       "Introduction",
                       tabPanel("What is STEHealth?", 
                                h3(style = "color: #735DFB;", "What is STEHealth?"),
-                               p("STEHealth (Spatiotemporal Epidemiological Health) is a browser-based application for the Bayesian analysis of areal health data, supporting disease mapping, hotspot detection, and the estimation of associations between health outcomes and risk factors in both spatial and spatiotemporal settings."),
+                               p("STEHealth (Spatiotemporal Epidemiological Health) is a browser-based application for the Bayesian analysis of areal health data, supporting mapping of case data, hotspot detection, and the estimation of associations between health outcomes and risk factors in both spatial and spatiotemporal settings."),
                                h4("Background"),
                                p("Bayesian spatial and spatiotemporal models are widely used in epidemiology, but fitting them typically requires programming expertise in specialized statistical software... STEHealth was developed to bridge this gap by providing an intuitive, browser-based interface built on the RShiny framework, combined with R-INLA for Bayesian hierarchical modeling."),
                                h4("Features"),
@@ -1164,7 +1161,7 @@ body <- dashboardBody(
                                  tags$li("A screen resolution of at least 1440 x 900 pixels on desktop browsers"),
                                  tags$li("A stable internet connection")
                                ),
-                               p(tags$i("Note: The web application may enter sleep mode after 48 hours of inactivity to save resources. It will automatically wake up on your next visit, which might take 1-2 minutes to load."))
+                               p(tags$i("Note: The web application may enter sleep mode after 48 hours of inactivity to save resources. It will automatically wake up on your next visit, which might take 30 to 60 seconds to load."))
                       ),
                       
                       "Tutorials",
@@ -1176,7 +1173,7 @@ body <- dashboardBody(
                                p("Open the web application via the browser link and click the 'Get Started' button."),
                                
                                h4("Step 2: Choose Data Source"),
-                               p("Select 'Use Sample Data', choose Pollution & Health Data, 2007-2011 (CARBayesST) from the dropdown menu. Once selected, all required shapefile and data file columns will be auto-filled automatically."),
+                               p("Select 'Use Sample Data', choose Pollution & Health Data, 2007-2011 (CARBayesdata) from the dropdown menu. Once selected, all required shapefile and data file columns will be auto-filled automatically."),
                                # รูปหน้า Upload
                                tags$img(src = "02_Shapefile&CSV.png", style = "width: 100%; max-width: 800px; margin: 15px 0; border: 1px solid #ddd; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"),
                                
@@ -1212,7 +1209,7 @@ body <- dashboardBody(
                       tabPanel("Interpreting the Results",
                                h3(style = "color: #735DFB;", "Interpreting the Results"),
                                h4("Cluster Detection (Hotspot Map)"),
-                               p("If an area is classified as a hotspot, it means that the posterior probability that its relative risk of outcomes exceeded the baseline was above the specified threshold (e.g., RR > 1)."),
+                               p("If an area is classified as a hotspot, it means that the posterior probability that its fitted number of cases exceeded 1 was above 0.95. Because this rule is applied to the fitted number of cases (the expected count multiplied by the relative risk) rather than to the relative risk itself, hotspot status depends on both the modeled risk and the size of the area's expected count."),
                                
                                h4("Risk Factor Associations"),
                                p(strong("If the area is significant and RR > 1:")),
@@ -2030,10 +2027,10 @@ shinyApp(
                      HTML("<p>77 provinces × 2 years (2024-2025).</p>"),
                      DTOutput("dict_table_thailand")
             ),
-            tabPanel("Pollution & Health Data (CARBayesST)",
+            tabPanel("Pollution & Health Data (CARBayesdata)",
                      br(),
                      HTML("<p>271 Intermediate Zones (Greater Glasgow & Clyde) × 5 years (2007-2011). 
-                          Source: <em>CARBayesST</em> R package vignette (Lee, Rushworth, Napier & Pettersson).</p>
+                          Source: <em>CARBayesdata</em> R package vignette (Lee, Rushworth, Napier & Pettersson).</p>
                           <p><span class='sample-badge badge-s'>Spatial only</span> A single-year (2007-only) 
                           version of this same dataset is also available in the dropdown, for testing spatial-only 
                           models. It uses the exact same columns as below (just one year of rows instead of five) 
@@ -2056,7 +2053,7 @@ shinyApp(
                           <i class="uil uil-clipboard-notes modalicon"></i>
                           <div>
                             <h4 class = "modaltitle">Examples of interpretation</h4>
-                            <span class = "modalsubtitle">Illustrative example using the Thailand suicide mortality sample data - the same interpretation rule below applies to any dataset you load, including the Pollution &amp; Health Data samples.</span>
+                            <span class = "modalsubtitle">Illustrative example using the Pollution & Health sample data.</span>
 
                           </div>
                         </div>
@@ -2068,8 +2065,12 @@ shinyApp(
           HTML("
               <div class = 'modal__body'>
                 <span class = 'modal__bodytitle'>If the area has a <strong>hotspot</strong>: </br></span>
-                &emsp;In Kanchanaburi, has a hotspot, meaning that Kanchanaburi has a higher number of suicides than the specified threshold (the base line of our work is defined as the average number of suicides). 
-                For a different dataset (e.g. the pollution &amp; health data), the same rule applies to whichever case count column you selected - a hotspot means that area/time point has a higher case count than the baseline threshold.
+                &emsp;In 2007, Moodiesburn West was classified as a hotspot, meaning that the posterior probability that its fitted number of respiratory hospital admissions exceeded the baseline threshold of 1 was above 0.95. Because this rule is applied to the fitted count rather than to the relative risk, it also depends on the size of the area's expected count.</br></br>
+              </div>"),
+          
+          HTML("
+              <div class = 'modal__body'>
+              For a different dataset, the same rule applies to whichever case count column you selected - a hotspot means that, for that area and time point, the posterior probability that the fitted number of cases exceeds 1 is above 0.95.
               </div>"),
           
           easyClose = TRUE,
@@ -2087,8 +2088,7 @@ shinyApp(
                           <i class="uil uil-clipboard-notes modalicon"></i>
                           <div>
                             <h4 class = "modaltitle">Examples of interpretation</h4>
-                            <span class = "modalsubtitle">Illustrative example using the Thailand suicide mortality sample data - the same interpretation rules below apply to any dataset you load, including the Pollution &amp; Health Data samples (just replace "suicide risk" with whatever case outcome your data measures).</span>
-
+                            <span class = "modalsubtitle">Illustrative example using the Pollution & Health sample data.</span>
                           </div>
                         </div>
                         
@@ -2101,9 +2101,7 @@ shinyApp(
               <div class = 'modal__body'>
                 <span class = 'modal__boldbodytitle'>Type 1 </span>
                 <span class = 'modal__bodytitle'>If the significance is <strong>significant</strong> and RR value is <strong> > 1</strong>: </br></span>
-                &emsp;       In Lamphun, the relative risk (RR) of suicide associated with expenditure is 1.0016. This suggests that for every 1 baht (THB) increase in expenditure, 
-                the suicide risk increases by 0.16%. 
-                Although the increase in risk per unit is minimal, cumulative increases in expenditure could potentially contribute to a higher overall risk of suicide.
+                &emsp;       In Carnwadric West, the relative risk (RR) of respiratory hospital admissions associated with the proportion of working-age residents claiming Job Seekers Allowance (JSA) is 1.0391. This suggests that for every 1-percentage-point increase in the JSA proportion, the risk of respiratory hospital admissions increases by 3.91%. Because the RR is multiplicative, larger differences compound; for example, a 10-percentage-point higher JSA proportion corresponds to an RR of approximately 1.47 (1.0391^10).
               </div>
               <hr>"),
           
@@ -2114,9 +2112,7 @@ shinyApp(
               <div class = 'modal__body'>
                 <span class = 'modal__boldbodytitle'>Type 2 </span>
                 <span class = 'modal__bodytitle'>If the significance is <strong>significant</strong> and RR value is <strong> < 1</strong>: </br></span>
-                &emsp;In Samut Prakan, the relative risk (RR) of suicide associated with expenditure is 0.9985. This indicates that for every 1 baht (THB) increase in expenditure, 
-                the suicide risk decreases by 0.15%. While the reduction in risk per unit is minimal, 
-                cumulative increases in expenditure may lead to a more noticeable overall reduction in suicide risk.
+                &emsp;In Roystonhill, Blochairn, and Provanmill, the relative risk (RR) of respiratory hospital admissions associated with the JSA proportion is 0.9671. This indicates that for every 1-percentage-point increase in the JSA proportion, the risk of respiratory hospital admissions decreases by 3.29%. For a 10-percentage-point higher JSA proportion, the corresponding RR is approximately 0.72 (0.9671^10). Such locally inverse associations should be interpreted cautiously, as they may reflect residual confounding or small-area instability.
               </div>
               <hr>"),
           
@@ -2127,7 +2123,13 @@ shinyApp(
               <div class = 'modal__body'>
                 <span class = 'modal__boldbodytitle'>Type 3 </span>
                 <span class = 'modal__bodytitle'>If the significance is <strong>not significant</strong>: </br>  </span>
-                &emsp;When the value of significance is not significant, it means that this risk factor and the outcome <u>do not have significant relationships</u>.
+                &emsp;In Lennoxtown, the 95% CrI of the area-specific RR for JSA includes 1; therefore, there is no evidence of an association between the JSA proportion and respiratory hospital admissions in this area.</u>.
+              </div>
+              "),
+          
+          HTML("
+              <div class = 'modal__body'>
+               Note: The observed association between a risk factor and health outcome does not necessarily imply a causal relationship. 
               </div>
               "),
           
@@ -4204,7 +4206,7 @@ shinyApp(
         '<span style="display:inline-block; background:#735DFB; color:white; padding:2px 12px; ',
         'border-radius:100px; font-size:15px; font-weight:600; vertical-align:middle;">',
         input$columncasesindata, '</span></h4>',
-        '<p style="margin-top:6px; font-size:13px; color:#666;">Areas classified as a <strong>hotspot</strong> have a case count above the baseline threshold for the selected time point(s). See legend on the map for colors.</p>'
+        '<p style="margin-top:6px; font-size:13px; color:#666;">Areas classified as a <strong>hotspot</strong> have a posterior probability above 0.95 that the fitted number of cases exceeds 1 for the selected time point(s). See legend on the map for colors.</p>'
       ))
     })
     
